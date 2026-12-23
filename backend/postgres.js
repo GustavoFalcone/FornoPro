@@ -20,7 +20,7 @@ export async function setup(query) {
 
 let client,initialized
 export function database() {
-  const url = [process.env.DATABASE_URL,process.env.POSTGRES_URL].find(s=>/^postgres(ql)?:\/\//.test(s))
+  const url = [process.env.DATABASE_URL_POOLED,process.env.DATABASE_URL,process.env.POSTGRES_URL].find(s=>/^postgres(ql)?:\/\//.test(s))
   if(!url) throw new Error('DATABASE_URL ausente')
   client ??= postgres(url,{max:3,prepare:false,idle_timeout:15,connect_timeout:10,ssl:'verify-full',onnotice:()=>{}})
   if(!initialized) {
