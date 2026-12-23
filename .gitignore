@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+output/
+tmp/
+avaliacao/*.png
+avaliacao/*.pdf
+avaliacao/*.webp

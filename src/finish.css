@@ -1,0 +1,19 @@
+.gate{max-width:430px}.gate .brand,.gate img{margin:0 auto 18px;justify-content:center}.gate .brand img{margin:0 9px 0 0}
+.wrap{flex-wrap:wrap}.cardActions{padding:0 16px 15px}.cardActions .outline{flex:1}.camera{display:none}.crop{max-height:31vh;margin:8px auto}
+input[type=range]{accent-color:var(--red);padding:0;min-height:30px}
+dialog:has(.pages){width:min(800px,96vw);background:#f9f6ef}
+.pages canvas{width:100%;margin-top:14px;box-shadow:0 3px 10px #45200015}
+.pages:empty::before{content:'Renderizando páginas…';display:block;padding:30px}
+.bookBuilder{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center;margin:24px 0}
+.cover{background:#fcf0df;border:1px solid #e4c8a4;border-radius:14px;padding:25px;text-align:center;overflow-wrap:anywhere}
+.cover strong{font-size:1.6rem;line-height:1.15;letter-spacing:-.04em}.cover img{height:165px;object-fit:contain;margin:20px auto}
+.bookBuilder .book{margin:0}.options{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.letter{margin:auto;flex:none}.ingredients button .letter{margin-bottom:10px}
+.layer .pair.three{grid-template-columns:1fr .75fr 1.2fr}
+input,select,textarea,button{scroll-margin-block:100px}
+.pad,.form,.line,.bar,.tools,.pair,.panel{min-width:0}
+dialog p,small,p,.bar b,.line strong{overflow-wrap:anywhere}
+@media(max-width:800px){.camera{display:flex}.bookBuilder{grid-template-columns:minmax(0,1fr);gap:18px}.cover img{height:95px;margin:10px auto}.cover strong{font-size:1.2rem}.bookBuilder .line.wrap>*{flex:auto}.layer .pair.three select{padding-right:20px;background-position:right 4px center}}
+@media(max-width:570px){.line.wrap{gap:8px}.wrap .upload,.wrap .outline{font-size:.8rem;padding-inline:9px}.primary.wide,.outline.wide{padding-inline:8px}.options .line{font-size:.8rem}.saved{white-space:normal;text-align:right}.item strong:last-child{max-width:30%}.pageHead{flex-wrap:wrap}.item input{min-width:68px}.bar strong{max-width:65%}}
+.toast{pointer-events:none}
+@media(max-width:570px){.pair:has([type=search]),.pair.book{grid-template-columns:1fr}.search input{padding-left:34px}.search svg{left:10px}.bookBuilder .form{grid-template-columns:minmax(0,1fr)}}
