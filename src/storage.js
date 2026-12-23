@@ -4,11 +4,18 @@ export async function request(route,data,user){
  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('Servidor indisponível. Tente novamente.')
  const result=await res.json()
  if(!res.ok)throw Error(result.error||'Não foi possível concluir a operação.')
+ if(Array.isArray(result))result.after=res.headers.get('X-Forno-After')
  return result
 }
 export async function storage(user){
  if(!user)return openDB('forno-pro-preview',1,{upgrade(db){db.createObjectStore('fichas',{keyPath:'id'});db.createObjectStore('prefs')}})
- const rows=new Map((await request('records',null,user)).map(({k,data,rev})=>[k,{rev,data:JSON.parse(data)}]))
+ const rows=new Map()
+ let after=''
+ do{
+   const page=await request(after?'records?after='+encodeURIComponent(after):'records',null,user)
+   for(const {k,data,rev} of page)rows.set(k,{rev,data:JSON.parse(data)})
+   after=page.after
+ }while(after)
  const queue=new Map()
  function save(k,data){
  const next=(queue.get(k)||Promise.resolve()).catch(()=>{}).then(async()=>{

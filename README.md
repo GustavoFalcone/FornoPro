@@ -2,7 +2,16 @@
 
 Projeto independente, sem dependência do checkout ou da landing page. Node 24.16+, npm ci, npm run dev. Acesse http://127.0.0.1:5193. Sem login, o modo de desenvolvimento mantém a biblioteca de demonstração no IndexedDB do navegador. Em Minha pizzaria, entre ou crie uma conta para gravar no servidor. Dados do modo local não são misturados com os de uma conta.
 
-## Servidor comercial
+## Vercel (produção)
+
+Publique a raiz deste repositório como Vite, com a pasta api/ no mesmo nível de src/. A função api/[route].js atende login, cadastro, sessão, saída, leitura e gravação. Não exponha o servidor de desenvolvimento. O build de produção da Vercel usa PostgreSQL via TLS, não o arquivo SQLite local.
+
+1. Conecte um PostgreSQL exclusivo do Forno Pro ao ambiente Production. Use DATABASE_URL ou POSTGRES_URL no formato postgresql://, de preferência com pool. A conta do banco precisa criar o esquema forno na primeira execução. Não use prefixo VITE_ nem grave as credenciais no Git.
+2. Para outro domínio, configure APP_ORIGIN com a origem pública HTTPS sem barra final. Por padrão o app aceita POST de https://forno-pro.vercel.app. Publique novamente após alterar as variáveis.
+3. Com a mesma conexão privada em um terminal confiável, execute node scripts/invite.mjs email-do-comprador para emitir um convite individual de sete dias. O comando local de server.mjs não gera convites para a Vercel. Não compartilhe a URL do banco ou o convite no repositório.
+4. Sem sessão, GET /api/session confirma apenas que a função está ativa. A entrada e a leitura de registros precisam do banco. O acesso em produção permanece restrito e não há conversão automática de fichas locais em contas comerciais.
+
+## Alternativa: servidor Node com disco persistente
 
 Use npm run build e npm start em um servidor Node de instância única atrás de HTTPS. Nunca exponha vite dev/preview. Não basta hospedar dist em um serviço estático. Defina no ambiente do processo (não em variáveis VITE_):
 
